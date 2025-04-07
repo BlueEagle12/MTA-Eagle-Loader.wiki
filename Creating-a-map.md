@@ -53,7 +53,7 @@ your-resource/
 ## TXD Files
 
 1. Place `.txd` files in the `textures/` folder  
-2. Add entries to `meta.xml`:
+2. Register entries in `meta.xml`:
 
 ```xml
 <file src="textures/txdName.txd" type="client" />
@@ -64,7 +64,7 @@ your-resource/
 ## DFF Files
 
 1. Place `.dff` files in `zones/zonename/dff/`  
-2. Add entries to `meta.xml`:
+2. Register entries in `meta.xml`:
 
 ```xml
 <file src="zones/downtown/dff/dffName.dff" type="client" />
@@ -75,7 +75,7 @@ your-resource/
 ## COL Files
 
 1. Place `.col` files in `zones/zonename/col/`  
-2. Add entries to `meta.xml`:
+2. Register entries in `meta.xml`:
 
 ```xml
 <file src="zones/downtown/col/colName.col" type="client" />
