@@ -35,6 +35,27 @@ Create a file named `eagleZones.txt` and list your desired zone names, separated
 <file src="zones/downtown/col/colName.col" type="client" />
 ```
 
+### IMG (Optional)
+Instead of placing individual .dff, .col, and .txd files, you can alternatively use .img archives for convenience and performance.
+
+Place your .img archives in the imgs/ folder.
+
+Name them as follows: dff.img, col.img, and txd.img.
+
+You can also number them if you have multiple sets: dff1.img, col1.img, txd1.img, up to dff3.img, etc.
+
+Add each IMG archive to your meta.xml like so:
+
+```xml
+<file src="imgs/dff.img" type="client" />
+<file src="imgs/col.img" type="client" />
+<file src="imgs/txd.img" type="client" />
+<!-- or numbered -->
+<file src="imgs/dff1.img" type="client" />
+<file src="imgs/col1.img" type="client" />
+<file src="imgs/txd1.img" type="client" />
+```
+
 ## `.definition` and `.map` Files
 For detailed formatting and usage instructions, refer to the following documentation:
 
