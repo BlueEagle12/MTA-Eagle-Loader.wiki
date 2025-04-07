@@ -18,7 +18,7 @@ Create a `meta.xml` file and add the following:
 
 ## 🧾 `eagleZones.txt`
 
-Create a file named `eagleZones.txt` in the root of your resource and list the zone names separated by **spaces**:
+Create a file named `eagleZones.txt` in the root of your resource and list the zone names separated by **lines**:
 
 ```
 downtown
