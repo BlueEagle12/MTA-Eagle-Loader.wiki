@@ -1,36 +1,43 @@
-# Creating a map
+# Creating a Map
 
-## meta.xml
-> Create the file and place this in it
+## `meta.xml`
+Create a `meta.xml` file and add the following content:
 
+```xml
+<meta>
+    <info type="script" name="Vice_City" author="Blue Eagle" description="Blender Converted Map" version="1" eagleLoad="1" />
+</meta>
+```
 
-`<meta>`
-
-`	<info type="script" name="Vice_City" author="Blue Eagle" description="Blender Converted Map" version="1" eagleLoad="1" />`
-
-`</meta>`
-
-## eagleZones.txt
-> Create the file, and put whatever zone names you want separated by spaces
+## `eagleZones.txt`
+Create a file named `eagleZones.txt` and list your desired zone names, separated by spaces.
 
 ## Content
+
 ### TXDs
-1. > Place in zones/zonename/txd
-2. > Add the dictionary to the meta
-3. `	<file src="zones/downtown/dff/dffName.dff" type="client" />`
+1. Place `.txd` files in `textures`
+2. Add the entries to your `meta.xml`:
+```xml
+<file src="textures/txdName.txd" type="client" />
+```
+
 ### DFFs
-1. > Place in zones/zonename/dff
-2. > Add the dictionary to the meta
-3. `	<file src="zones/downtown/txd/txdName.txd" type="client" />`
+1. Place `.dff` files in `zones/zonename/dff`
+2. Add the entries to your `meta.xml`:
+```xml
+<file src="zones/downtown/dff/dffName.dff" type="client" />
+```
+
 ### COLs
-1. > Place in zones/zonename/col
-2. > Add the dictionary to the meta
-3. `	<file src="zones/downtown/col/colName.col" type="client" />`
+1. Place `.col` files in `zones/zonename/col`
+2. Add the entries to your `meta.xml`:
+```xml
+<file src="zones/downtown/col/colName.col" type="client" />
+```
 
-## .definitions and .maps
-See 
+## `.definition` and `.map` Files
+For detailed formatting and usage instructions, refer to the following documentation:
 
-https://github.com/BlueEagle12/MTA-SA---Eagle-Loader/wiki/.definition-Files
-
-https://github.com/BlueEagle12/MTA-SA---Eagle-Loader/wiki/.map-Files
+- [[.definition Files Documentation](https://github.com/BlueEagle12/MTA-SA---Eagle-Loader/wiki/.definition-Files)](https://github.com/BlueEagle12/MTA-SA---Eagle-Loader/wiki/.definition-Files)
+- [[.map Files Documentation](https://github.com/BlueEagle12/MTA-SA---Eagle-Loader/wiki/.map-Files)](https://github.com/BlueEagle12/MTA-SA---Eagle-Loader/wiki/.map-Files)
 
