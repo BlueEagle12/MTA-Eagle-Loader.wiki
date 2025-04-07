@@ -36,15 +36,15 @@ Create a file named `eagleZones.txt` and list your desired zone names, separated
 ```
 
 ### IMG (Optional)
-Instead of placing individual .dff, .col, and .txd files, you can alternatively use .img archives for convenience and performance.
+IMG Support (Alternative Method)
+Instead of using individual files, you can use .img archives for better performance.
 
-Place your .img archives in the imgs/ folder.
+1. Place .img files in the imgs/ folder
+    Use the following names: dff.img, col.img, txd.img
 
-Name them as follows: dff.img, col.img, and txd.img.
+    You may use numbered files like dff1.img, col2.img, etc.
 
-You can also number them if you have multiple sets: dff1.img, col1.img, txd1.img, up to dff3.img, etc.
-
-Add each IMG archive to your meta.xml like so:
+2. Add the entries to your `meta.xml`:
 
 ```xml
 <file src="imgs/dff.img" type="client" />
