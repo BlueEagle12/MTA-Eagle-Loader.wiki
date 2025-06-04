@@ -18,8 +18,10 @@ This page documents the object flags used for models. Each flag is represented b
 | 15 | 32768 | `0x8000` | `does_not_collide_with_flyer` | Does not collide with flyer (plane or heli). | Trees, street lights, traffic lights, road signs, telegraph pole |
 | 20 | 1048576 | `0x100000` | `is_tag` | This model is a tag. Object will switch from mesh 2 to mesh 1 after getting sprayed by the player. | Tags |
 | 21 | 2097152 | `0x200000` | `disable_backface_culling` | Disables backface culling – as a result the texture will be drawn on both sides of the model. | Roads, houses, trees, vehicle parts |
-| 22 | 4194304 | `0x400000` | `is_breakable_statue` | Object with this model can't be used as cover, i.e., peds won't try to cover behind this object. | Statue parts in atrium |
-
+| 22 | 4194304 | `0x400000` | `is_breakable_statue` | Objects with this model can't be used as cover, i.e., peds won't try to cover behind this object. | Statue parts in atrium |
+| 50 | N/A | N/A | `disable_collisions` | Objects with this flag will have collision disabled automatically | Non collidable vegetation |
 ---
 
 **Note**: Some flags (like bits 1, 4, 5, 8, 16–19) are either unused, reserved, or only applicable in specific circumstances (like animations or legacy content), and are not documented here.
+
+Flags 50 and higher are special flags added to eagleLoader
