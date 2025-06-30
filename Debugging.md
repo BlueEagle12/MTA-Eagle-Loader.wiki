@@ -85,5 +85,7 @@ If you encounter a confusing error or crash, **copy the last few debug lines** a
 
 ---
 
+* WIP - /eagledebug - Enable / disable 3D debug markers with IDs and Zones.
 
-**Eagle Loader** aims to make debugging as painless as possible. If something is unclear, open an issue and we’ll improve the docs!
+
+**Eagle Loader** aims to make debugging as painless as possible. If something is unclear, open an issue and I'll improve the docs!
