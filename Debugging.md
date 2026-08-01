@@ -1,91 +1,113 @@
-# Eagle Loader Debugging Guide
+# Debugging
 
-Eagle Loader 3.5 includes robust debugging tools to help you track down asset, map, or model problems—especially those that cause client crashes, missing assets, or broken streaming.
+Eagle Loader 4.0 includes targeted diagnostics for missing assets, streaming problems, cleanup failures, and client crashes.
 
----
+## Enable diagnostics
 
-## Enabling Debug Mode
+Edit `eagleLoader/config.xml`, not `config.lua`:
 
-To start debugging, open your `config.lua` and set:
-
-```lua
-modelCrashDebug = true
-streamDebug = true
+```xml
+<debug
+    streamDebug="true"
+    disableLOD="false"
+    forceObject="false"
+    modelCrashDebug="false"
+    modelCrashDebugRate="25"
+    streamFlightRecorder="false"
+    despawnDebug="false" />
 ```
 
-* `modelCrashDebug`: Enables detailed model spawn tracking for crash investigation.
-* `streamDebug`: Enables verbose logging for asset/model streaming.
+Restart `eagleLoader` and the affected map after changing these settings. Enable only the diagnostics needed for the current test.
 
-After changing these, restart Eagle Loader and any dependent map resources.
+| Setting | Use it when |
+| --- | --- |
+| `streamDebug` | An element does not receive its expected model or streaming state. |
+| `disableLOD` | You suspect an HD/LOD link is wrong. |
+| `forceObject` | You suspect building-pool promotion or `createBuilding` behavior. |
+| `modelCrashDebug` | Loading one of the custom models crashes the client. |
+| `modelCrashDebugRate` | The crash-finder needs a slower interval for observation. |
+| `streamFlightRecorder` | A crash appears related to models streaming near the player. |
+| `despawnDebug` | The crash may occur while an object is removed after streaming. |
 
----
+## Useful commands
 
-## Debugging a Model Crash
+| Command | Description |
+| --- | --- |
+| `/findid <id>` | Shows the requested model, stock fallback, owner resource, definition, and active matching elements. |
+| `/nearbyobjects [radius]` | Lists nearby objects. The default radius is `35`. |
+| `/nearbybuildings [radius]` | Lists nearby buildings. The default radius is `35`. |
 
-If your game **crashes** when loading a map or area, follow these steps:
+Command output appears in chat, and `/findid` also writes to the client console.
 
-### 1. **Enable `modelCrashDebug`**
+## Model crash finder
 
-When modelCrashDebug is enabled, Eagle Loader will bypass standard .map loading and forcibly spawn every model included in the resource at coordinates 0,0,0. During this process, your player will be locked at that position to easily observe which model (and index) causes a crash. The system outputs each spawn attempt and result to chat, making it easy to identify problematic models.
+Set `modelCrashDebug="true"` when the client crashes while loading a map. Normal map placement is bypassed, every logical model is queued, and models are tested one at a time at the world origin.
 
-### 2. **Attempt to Load the Problematic Map**
+Typical output:
 
-* Watch your debug console/logs.
-* Eagle Loader will print something like:
+```text
+Trying to spawn object ID garage_door_1 using model 20001 at index 5/250
+Spawned object ID garage_door_1 using model 20001 at index 5/250
+Trying to spawn object ID damaged_model using model 20002 at index 6/250
+```
 
-  ```
-  Trying to spawn object ID garage_door_1 at index 5/250
-  Spawned object ID garage_door_1 at index 5/250
-  Trying to spawn object ID factory_pillar at index 8/250
-  Spawned object ID factory_pillar at index 8/250
-  Trying to spawn object ID my_crash_model at index 52/250
-  ```
-* **The last (Trying to spawn) model printed before the crash is almost always the problematic ibe.**
+If the client crashes, the final `Trying to spawn` entry usually identifies the model being tested.
 
-### 3. **What to Do Next**
+The crash finder uses:
 
-* **Check the DFF file:** Try importing it into Blender, 3DS Max, or another RenderWare tool to verify it’s not corrupt.
-* **Check COL/TXD files:** Corrupt collision or texture files can also cause crashes. Make sure all referenced files are present and valid.
-* **Review Map Definitions:** Ensure the problematic model’s entry in your map/definition is correct.
+- `spawned_objects.log` to remember models that survived a test
+- `skip_objects.log` for logical IDs that should be skipped manually
+- `model_crash_debug.log` on the server for timestamped attempts and results
 
----
+Remove or archive `spawned_objects.log` when you need to retest every model from the beginning.
 
-## Understanding Other Error Messages
+## Flight recorder
 
-Eagle Loader will print **clear errors** when it detects a problem. Here’s what they mean:
+Set `streamFlightRecorder="true"` to append each object/building stream-in event to `stream_flight_recorder.log`. Each row includes tick count, element type, model, logical ID, object position, player position, and distance.
 
-* `Error: <TYPE>: <NAME> could not be found!`
+This is useful when a native crash occurs shortly after entering a particular area.
 
-  * The file is missing or the filename is wrong. Double-check paths and spelling.
-* `Error: <TYPE>: <NAME> could not be loaded!`
+## Generated logs
 
-  * The file is corrupt or invalid for this asset type.
-* `Error: Model ID <ID> not found in cache (Default).`
+| File | Side | Contents |
+| --- | --- | --- |
+| `debug.txt` | Client | Loader messages collected during the current map load. |
+| `stream_flight_recorder.log` | Client | Optional stream-in history. |
+| `spawned_objects.log` | Client | Crash-finder models confirmed safe. |
+| `skip_objects.log` | Client | Manually skipped crash-finder IDs. |
+| `model_crash_debug.log` | Server | Crash-finder attempts reported by clients. |
+| `player_disconnect_locations.log` | Server | Last sampled position when a player disconnects. |
 
-  * You’re referencing a model ID that wasn’t properly loaded, or isn’t in your definitions.
-* `MALFORMED WATER - <line>`
+## Common messages
 
-  * Your water.dat contains an invalid line (should have 29 float values per line).
+### `<TYPE>: <NAME> could not be found!`
 
----
+The file is missing, has different capitalization, is in the wrong directory, or is absent from `meta.xml`.
 
-## Other Useful Debug Tools
+### `<TYPE>: <NAME> could not be loaded!`
 
-* `/currentZone`: Prints your current Eagle Loader zone (if using the water loader and radar debugging).
+The file was found but MTA could not parse it. Check the DFF, COL, or TXD with a RenderWare-capable tool.
 
-* `/nearbybuildings` (Range - 300): Prints the IDs of the nearest buildings and their distances.
-* `/nearbyobjects` (Range - 300): Prints the IDs of the nearest objects and their distances.
+### `Model ID <ID> not found in cache (Default)`
 
----
+The placement ID does not match a loaded definition, known stock model name, or valid numeric model ID. Use `/findid <id>` and confirm the map resource loaded its `.definition` file.
 
+### `MALFORMED WATER - <line>`
 
-## Need More Help?
+The water row contains fewer than 29 numeric values. Re-export or repair that quad.
 
-If you encounter a confusing error or crash, **copy the last few debug lines** and create an issue on GitHub with your models and map definitions attached. This helps others reproduce and diagnose your problem.
+### IMG override warnings
 
----
+Confirm `eagleLoader-imgs.xml` is valid, registered as a client file, and lists the exact archive base names present in `imgs/`.
 
-* WIP - /eagledebug - Enable / disable 3D debug markers with IDs and Zones.
+## Reporting a problem
 
+Open an issue in [BlueEagle12/MTA-Eagle-Loader](https://github.com/BlueEagle12/MTA-Eagle-Loader/issues) and include:
 
-**Eagle Loader** aims to make debugging as painless as possible. If something is unclear, open an issue and I'll improve the docs!
+- Eagle Loader and MTA client versions
+- the relevant `.definition` and `.map` rows
+- the last debug or crash-finder lines
+- whether individual assets or IMG archives are used
+- a minimal test resource when the assets can be shared
+
+For live help, join the [Black Bear Studios Discord](https://discord.gg/q8ZTfGqRXj).

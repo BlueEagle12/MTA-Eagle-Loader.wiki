@@ -1,77 +1,120 @@
-# Eagle Loader – Configuration Settings
+# Configuration
 
-This page documents the available runtime settings for the Eagle Loader 
+Eagle Loader 4.0 reads runtime settings from `eagleLoader/config.xml`. The older `config.lua` file is not loaded by `meta.xml` and should not be used for configuration.
 
-These options control model loading, streaming behavior, draw distances, and fixes for alpha rendering issues.
+Restart `eagleLoader` and any active map resources after changing this file.
 
----
+## IMG archive scanning
 
-## IMG File Loading
-
-```lua
-IMGNames = {'dff', 'col', 'txd', 'custom'}
-maxIMG = 2
+```xml
+<img names="dff,col,txd,custom" max="64" />
 ```
 
-* **IMGNames**: What `.img names the loader for look for inside /imgs.
-* **maxIMG**: The number of IMG files to scan for each type (`txd_1.img`, `txd_2.img`, etc.).
+| Attribute | Purpose |
+| --- | --- |
+| `names` | Comma-separated archive base names searched inside each map resource's `imgs/` directory. |
+| `max` | Highest numbered variant checked for every base name. A value of `64` checks the unnumbered archive plus `_1` through `_64`. |
 
----
+Maps with nonstandard archive names should provide their own `eagleLoader-imgs.xml`; see [[IMG archives|IMG-archives]].
 
-##  Streaming & Distances
+## Streaming
 
-```lua
-streamEverything             = true
-removeDefaultMap             = true
-allocateDefaultIDs           = true
-highDefLODs                  = false
-streamingMemoryAllowcation   = 512
-streamingBufferAllowcation   = 150
-drawDistanceMultiplier       = 1.5
-modelCrashDebug              = false
+```xml
+<streaming
+    removeDefaultMap="true"
+    removeDefaultInteriors="true"
+    allocateDefaultIDs="true"
+    capAt19999="true"
+    highDefLODs="false"
+    preferStaticBuildings="true"
+    buildingPoolHeadroom="2048"
+    memoryAllocation="1024"
+    bufferAllocation="512"
+    drawDistanceMultiplier="1" />
 ```
 
-* **streamEverything**: If `true`, all defined objects are streamed automatically. Legacy setting, best to keep enabled.
-* **removeDefaultMap**: If `true`, removes the default San Andreas map. Disable if you want to use along side the default map.
-* **allocateDefaultIDs**: Allows the use of default GTA object IDs. Disable if you want to use along side default map.
-* **highDefLODs**: If `true`, draws all LODs as the HOD counterparts at all times.
-* **streamingMemoryAllowcation**: (MB) Adjust to control total texture/model memory pool.
-* **streamingBufferAllowcation**: (MB) Controls preloaded model buffer to reduce pop-in.
-* **drawDistanceMultiplier**: Scales all object draw distances.
-* **modelCrashDebug**: Debug mode; spawns each model at 0,0,0 to help find models responsible for crashing.
+| Attribute | Purpose |
+| --- | --- |
+| `removeDefaultMap` | Removes the stock San Andreas world and lowers the default water level. |
+| `removeDefaultInteriors` | Removes stock interiors together with the world. Set to `false` to retain them. |
+| `allocateDefaultIDs` | Allows the stock San Andreas model-ID pool to be used as a fallback. |
+| `capAt19999` | Rejects extended custom IDs above `19999` and falls back to the traditional pool. |
+| `highDefLODs` | Uses each high-detail model as its own LOD and skips separate LOD definitions. |
+| `preferStaticBuildings` | Promotes safe, static, dimension-0 `<object>` placements to the faster building pool. Physics and object-only placements remain objects. |
+| `buildingPoolHeadroom` | Keeps this many spare building slots above the estimated map requirement. |
+| `memoryAllocation` | Streaming memory budget in MB. |
+| `bufferAllocation` | Streaming buffer size in MB. |
+| `drawDistanceMultiplier` | Multiplies every definition's `lodDistance`. Values below `1` improve performance; values above `1` extend view range. |
 
----
+The shipped configuration uses the values shown above. Very large memory values require a compatible MTA 1.6 client build.
 
-##  LOD Attachments
+## Debug options
 
-```lua
-lodAttach = {
-    ["Tram"] = true
-}
+```xml
+<debug
+    streamDebug="false"
+    disableLOD="false"
+    forceObject="false"
+    modelCrashDebug="false"
+    modelCrashDebugRate="25"
+    streamFlightRecorder="false"
+    despawnDebug="false" />
 ```
 
-* **lodAttach**: Specifies parent objects to which LODs should be automatically attached.
+| Attribute | Purpose |
+| --- | --- |
+| `streamDebug` | Prints verbose streaming messages. |
+| `disableLOD` | Disables LOD linking. |
+| `forceObject` | Creates all placements as objects, useful while editing or diagnosing the building pool. |
+| `modelCrashDebug` | Replaces normal placement with a model-by-model crash-finder loop at the origin. |
+| `modelCrashDebugRate` | Delay in milliseconds between crash-finder spawn attempts. |
+| `streamFlightRecorder` | Records streamed objects and buildings to `stream_flight_recorder.log`. |
+| `despawnDebug` | Immediately destroys each crash-finder object after it streams in. |
 
-  * Useful for mobile entities like the `Tram` in Liberty City.
+See [[Debugging]] before enabling the crash finder on a live server.
 
----
+## Crash zones
 
-##  Alpha Blending Fixes
+Crash zones can mark or skip a known problem area. The `resource` filter is optional.
 
-```lua
-alphaFixApply = {
-    "*plant*", "*grass*", "*foliage*", "*flower*",
-    "*leave*", "*fern*", "*palm*", "kbtree4_test", "FENCE8", "FENCE12"
-}
-
-enableAlphaFix = true
+```xml
+<crashZones>
+    <zone
+        name="Problem block"
+        resource="your_map_resource"
+        x="100"
+        y="200"
+        z="20"
+        radius="75"
+        skip="true"
+        blip="true" />
+</crashZones>
 ```
 
-* **alphaFixApply**: List of texture name patterns to apply automatic alpha discard shaders to (to fix blue halos and bad transparency).
-* **enableAlphaFix**: Master toggle for alpha shader fixes. Disable if using your own custom vegetation shaders.
+- `skip="true"` prevents placements inside the radius from being created.
+- `blip="true"` adds a red blip and radar area for retesting.
+- Omitting `resource` applies the zone to every Eagle Loader map.
 
----
+## Moving LOD attachments
 
-##  Notes
+List models whose LOD should physically follow a moving parent:
 
-* These settings are defined in `config.lua`.
+```xml
+<lodAttach>
+    <model name="Tram" />
+</lodAttach>
+```
+
+## Alpha-fix shader
+
+```xml
+<alphaFix enable="true" experimental="false">
+    <pattern value="*plant*" />
+    <pattern value="*grass*" />
+    <pattern value="*foliage*" />
+</alphaFix>
+```
+
+- `enable` controls the alpha-fix shader globally.
+- `experimental` selects the alternate shader implementation.
+- Each `pattern` is a world-texture name pattern; MTA wildcards are supported.
