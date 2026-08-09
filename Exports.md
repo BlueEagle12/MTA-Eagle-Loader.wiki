@@ -72,6 +72,16 @@ exports.eagleLoader:unloadMapDefinitions(resourceName, onComplete)
 
 Begins cleanup for a map resource. Cleanup includes map elements, LOD tracking, model allocations, overrides, IMG links, water, and per-resource caches. Normal resource stops are handled automatically.
 
+On a resource stop, Eagle Loader removes IMG archives before releasing requested TXD slots, then waits briefly for MTA's streamer to de-stream the archive. The stock GTA:SA world remains removed after map cleanup.
+
+### `restoreSAWorld`
+
+```lua
+local restored = exports.eagleLoader:restoreSAWorld()
+```
+
+Restores the stock GTA:SA world removed by `removeDefaultMap`, including its water level and the prior occlusion setting. Call this only after the final Eagle map has finished unloading. It returns `false` while an Eagle map is active or its native IMG/TXD cleanup is still in progress.
+
 ## Server exports
 
 ### `streamObject`
