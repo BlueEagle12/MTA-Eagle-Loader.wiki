@@ -1,6 +1,6 @@
 # Configuration
 
-Eagle Loader 4.0 reads runtime settings from `eagleLoader/config.xml`. The older `config.lua` file is not loaded by `meta.xml` and should not be used for configuration.
+Eagle Loader 4.02 reads runtime settings from `eagleLoader/config.xml`. The older `config.lua` file is not loaded by `meta.xml` and should not be used for configuration.
 
 Restart `eagleLoader` and any active map resources after changing this file.
 
@@ -47,6 +47,11 @@ Maps with nonstandard archive names should provide their own `eagleLoader-imgs.x
 | `drawDistanceMultiplier` | Multiplies every definition's `lodDistance`. Values below `1` improve performance; values above `1` extend view range. |
 
 The shipped configuration uses the values shown above. Very large memory values require a compatible MTA 1.6 client build.
+
+Ordinary custom definitions never receive fallback IDs that MTA identifies as
+stock physics objects. This prevents inherited traffic-light, breakable-prop,
+or other hard-coded GTA behavior. A definition that intentionally needs stock
+behavior should opt into it with `nativeModel`; see [[Physics]].
 
 ## Debug options
 

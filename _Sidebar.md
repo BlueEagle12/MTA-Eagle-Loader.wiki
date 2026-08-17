@@ -1,4 +1,4 @@
-## Eagle Loader 4.0
+## Eagle Loader 4.02
 
 - [[Home]]
 - [[Creating a map|Creating-a-map]]

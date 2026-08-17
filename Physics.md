@@ -1,6 +1,6 @@
 # Physics
 
-Eagle Loader 4.0 supports simulated custom objects and per-placement physical properties.
+Eagle Loader 4.02 supports simulated custom objects and per-placement physical properties.
 
 ## Quick example
 

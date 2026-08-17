@@ -1,10 +1,10 @@
 # Creating a Map
 
-This guide covers the resource layout expected by [Eagle Loader 4.0](https://github.com/BlueEagle12/MTA-Eagle-Loader).
+This guide covers the resource layout expected by [Eagle Loader 4.02](https://github.com/BlueEagle12/MTA-Eagle-Loader).
 
 ## Requirements
 
-- MTA:SA client `1.6.0-9.22485` or newer
+- MTA:SA client `1.6.0-9.22676` or newer
 - `eagleLoader` started before the map resource
 - One `.definition` file and one `.map` file for each zone
 

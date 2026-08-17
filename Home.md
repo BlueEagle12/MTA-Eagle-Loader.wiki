@@ -2,8 +2,8 @@
 
 Eagle Loader is a map and asset streaming resource for Multi Theft Auto: San Andreas. It loads custom map definitions, assigns model IDs, streams DFF/COL/TXD assets, manages LODs, and cleans up map-owned resources when a map stops.
 
-- Current version: **4.0**
-- Minimum client version: **MTA:SA 1.6.0-9.22485**
+- Current version: **4.02**
+- Minimum client version: **MTA:SA 1.6.0-9.22676**
 - Repository: [BlueEagle12/MTA-Eagle-Loader](https://github.com/BlueEagle12/MTA-Eagle-Loader)
 
 ## Start here

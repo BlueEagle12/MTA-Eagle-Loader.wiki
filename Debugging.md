@@ -1,6 +1,6 @@
 # Debugging
 
-Eagle Loader 4.0 includes targeted diagnostics for missing assets, streaming problems, cleanup failures, and client crashes.
+Eagle Loader 4.02 includes targeted diagnostics for missing assets, streaming problems, cleanup failures, and client crashes.
 
 ## Enable diagnostics
 

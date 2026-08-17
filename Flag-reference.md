@@ -28,4 +28,14 @@ Use a comma-separated list of bit indexes or names in a definition:
 
 Bits not listed above are unused, reserved, or unsupported by Eagle Loader. Bit `50` is an Eagle Loader extension rather than a GTA model-flag bit.
 
+For an ordinary custom definition, Eagle Loader explicitly clears supported
+flags that are not enabled by the definition. This prevents a reused stock
+fallback slot from leaking flags such as `draw_last`, `additive`, or
+`disable_backface_culling` into the custom model. Definitions that explicitly
+use `nativeModel`, and direct San Andreas model overrides, retain unspecified
+native flags by design.
+
+LOD distances above `325` use MTA's extended-LOD mode. This requires client
+build `1.6.0-9.22676` or newer.
+
 For per-placement collision, rendering, and physics settings, see [[Map files|.map-Files]] and [[Physics]].
